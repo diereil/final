@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Courses & Subjects - Student Portal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ <div class="topbar">
+  <div class="brand">Student Portal</div>
+  <div class="top-actions">
+   <span id="navUserName">User</span>
+   <button id="logoutBtn" class="btn-logout">Logout</button>
+  </div>
+ </div>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="logo">
+    <h3>Panel</h3>
+   </div>
+   <nav>
+    <button id="navDashboard" onclick="window.location='dashboard.html'">Dashboard</button>
+    <button id="navStudents" onclick="window.location='students.html'">Students</button>
+    <button id="navCourses" onclick="window.location='courses.html'">Courses & Subjects</button>
+    <button id="navAccount" onclick="window.location='account.html'">Account</button>
+   </nav>
+  </aside>
+
+  <main class="main">
+      <section id="tab_courses" class="tab active">
+    <div class="card">
+     <h3>Manage Courses & Subjects</h3>
+     <div class="course-add">
+      <input id="addCourseInput" placeholder="New course name">
+      <button id="btnAddCourse" class="btn-primary">Add Course</button>
+     </div>
+     <div id="coursesContainer" class="courses-grid"></div>
+    </div>
+   </section>
+  </main>
+ </div>
+
+<script src="app.js"></script>
+<script>
+ // Page-specific script: Render the courses list
+ document.addEventListener('DOMContentLoaded', () => {
+    const current = getCurrent(); 
+    
+  renderCoursesList();
+
+    if (current && current.role === 'student') {
+        window.location.href = 'dashboard.html';
+        const coursesNav = document.getElementById("navCourses");
+        if (coursesNav) {
+            coursesNav.style.display = "none";
+        }
+    }
+ });
+</script>
+</body>
+</html>

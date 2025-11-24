@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign Up - Student Portal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="auth-container" style="flex-direction: row-reverse;">
+    
+    <div class="auth-visual">
+      <div style="position:relative; z-index:2;">
+        <h1>Join<br>Us.</h1>
+        <p>Create your account and start your journey.</p>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <form id="signupForm" class="modern-form animate-left">
+        
+        <div class="form-header">
+          <h2>Sign Up</h2>
+          <p>Register as a new student.</p>
+        </div>
+
+        <label for="suID">Student ID</label>
+        <input id="suID" placeholder="e.g. 17931569" required>
+
+        <label for="suPass">Create Password</label>
+        <input id="suPass" type="password"  required>
+
+        <button type="submit">Create Account</button>
+
+        <p style="margin-top:20px; text-align:center; color:#6b7280;">
+          Already have an account? <a href="index.html" style="font-weight:700;">Login</a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>

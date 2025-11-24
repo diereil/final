@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand">Student Portal</div>
+    <div class="top-actions">
+      <span id="navUserName">User</span>
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h3>Menu</h3>
+      </div>
+      <nav>
+        <button id="navDashboard" onclick="window.location='dashboard.html'">Dashboard</button>
+        <button id="navStudents" onclick="window.location='students.html'" class="active">Students</button>
+        <button id="navCourses" onclick="window.location='courses.html'">Courses & Subjects</button>
+        <button id="navAccount" onclick="window.location='account.html'">Account</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <section id="tab_students" class="tab active">
+        <div class="card">
+          <!-- Page Header -->
+          <div class="students-header">
+            <h2>Students</h2>
+            <input id="searchStudent" type="text" placeholder="Search by ID, name, course or section...">
+            <button id="btnAddStudent" class="btn-primary" onclick="openAddStudentModal()">
+              + Add Student
+            </button>
+          </div>
+
+          <!-- Students Table -->
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Picture</th>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Course / Section</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTable">
+                <!-- Dynamic content will be inserted here by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (shown when no students) -->
+          <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">📚</div>
+            <p class="empty-state-text">No students found</p>
+            <p class="empty-state-subtext">Click "Add Student" to get started</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit Student Modal -->
+  <div id="studentModal" class="modal hidden">
+    <div class="modal-content">
+      <form id="studentModalForm">
+        <h3 id="modalStudentTitle">Add Student</h3>
+        
+        <label for="modalStudentID">Student ID</label>
+        <input id="modalStudentID" type="text" placeholder="e.g., 24269185" required>
+        
+        <label for="modalStudentPass">Password</label>
+        <input id="modalStudentPass" type="password" placeholder="Enter password" required>
+        
+        <label for="modalStudentName">Full Name</label>
+        <input id="modalStudentName" type="text" placeholder="e.g., John Doe" required>
+        
+        <label for="modalStudentAge">Age</label>
+        <input id="modalStudentAge" type="number" placeholder="e.g., 20" min="1" max="150" required>
+        
+        <label for="modalStudentCourse">Course</label>
+        <select id="modalStudentCourse" class="course-select" required>
+          <option value="">Select a course</option>
+          <!-- Options will be populated by renderCourseOptions() -->
+        </select>
+        
+        <label for="modalStudentSection">Section</label>
+        <input id="modalStudentSection" type="text" placeholder="e.g., BSIT-3G" required>
+        
+        <label for="modalStudentPic">Profile Picture</label>
+        <input id="modalStudentPic" type="file" accept="image/*">
+        
+        <img id="modalPicPreview" src="" alt="Preview" style="display:none;">
+        
+        <div>
+          <button type="submit" class="btn-primary">Save Student</button>
+          <button type="button" id="btnCloseStudentModal" class="btn-secondary" onclick="closeStudentModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Student Modal -->
+  <div id="viewModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="btnCloseViewModal" class="close-btn" onclick="closeViewModal()">Close</button>
+      
+      <img id="viewPicModal" src="" alt="Student Photo">
+      <h3 id="viewNameModal"></h3>
+      
+      <p><strong>Student ID:</strong> <span id="viewIDModal"></span></p>
+      <p><strong>Age:</strong> <span id="viewAgeModal"></span></p>
+      <p><strong>Course/Section:</strong> <span id="viewCourseModal"></span></p>
+      
+      <div id="viewGradesArea">
+        <!-- Grades will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Grades Modal -->
+  <div id="gradesModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="gradesModalTitle">Manage Grades</h3>
+      
+      <form id="gradesModalForm">
+        <div id="gradesModalBody">
+          <!-- Grade inputs will be dynamically inserted here -->
+        </div>
+        
+        <div>
+          <button type="submit" class="btn-primary">Save Grades</button>
+          <button type="button" id="btnCloseGradesModal" class="btn-secondary" onclick="closeModalById('gradesModal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+<script src="app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const current = getCurrent(); 
+
+    renderCourseOptions(); 
+    renderStudentsTable();
+    attachSearchHandler();
+
+    if (current && current.role === 'student') {
+        const coursesNav = document.getElementById("navCourses");
+        if (coursesNav) {
+            coursesNav.style.display = "none";
+        }
+    }
+    });
+</script>
+</body>
+</html>
